@@ -2205,10 +2205,10 @@ ACT.offerInterest = function (el) {
     '<div class="form-row"><div class="form-group"><label>Your company</label><select id="inCompany" data-on="inCompany">' + opts(COMPANIES.filter(function (c) { return c !== o.company; }), first) + '</select></div>' +
     '<div class="form-group"><label>Your name</label><input type="text" id="inName" list="inPeople"><datalist id="inPeople">' + personDatalist(first) + '</datalist></div></div>' +
     '<div class="form-group"><label>Note (optional)</label><textarea id="inNote" placeholder="What would you like to use it for?"></textarea></div>' +
-    '<div class="modal-footer">' + btn('Cancel', 'closeModal') + btn('Send', 'submitInterest', o.id, 'btn-primary') + '</div>');
+    '<div class="modal-footer">' + btn('Cancel', 'closeModal') + btn('Send', 'submitOfferInterest', o.id, 'btn-primary') + '</div>');
 };
 ON.inCompany = function (el) { const dl = $('inPeople'); if (dl) dl.innerHTML = personDatalist(el.value); };
-ACT.submitInterest = function (el) {
+ACT.submitOfferInterest = function (el) {
   const o = findIn(OFFERS, el);
   if (!o) return;
   const x = { company: v('inCompany'), name: vt('inName'), note: vt('inNote'), date: today() };
